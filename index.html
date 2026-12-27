@@ -1,0 +1,30 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Style Forge — 絵柄とプロンプト</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><i></i>Style Forge</strong><button id="browse">▦　絵柄一覧</button></header>
+<main>
+<section class="work">
+<div class="cap"><span>STYLE LIBRARY</span><button id="shuffle">⤨　ランダム</button></div>
+<div id="frame"><button id="zoom" aria-label="見本を拡大"></button><button id="star" aria-label="お気に入り">☆</button></div>
+<div class="caption"><small id="num"></small><h1 id="title"></h1><div id="colors"></div></div>
+<p id="desc"></p>
+<div id="rail"></div>
+</section>
+<section class="editor">
+<div class="cap"><span>PROMPT STUDIO</span><button id="clear">設定をクリア</button></div>
+<form id="params">
+<label>題材<select id="topic"></select></label>
+<textarea id="subject" aria-label="題材の自由入力" rows="2" placeholder="自由入力もできます。例　雨上がりの駅で待つ人"></textarea>
+<div class="pairs" id="fields"></div>
+<details><summary>光・ピント・追加の指定</summary><div class="pairs" id="more"></div>
+<textarea id="extra" rows="2" aria-label="追加の指定" placeholder="残したい特徴や避けたいもの"></textarea></details>
+</form>
+<div class="cap result"><label>出力先 <select id="target"><option>ChatGPT</option><option>Muse</option><option>Gemini</option><option>共通</option></select></label><small id="mode"></small></div>
+<div id="out" tabindex="0"></div>
+<div class="action"><button id="copy">プロンプトをコピー　↗</button><span id="status" role="status"></span></div>
+<small>全項目おまかせで使えます。コピーして画像生成AIに貼り付けてください。</small>
+</section>
+</main>
+<dialog id="library"><div class="cap"><b>絵柄一覧</b><button data-close>閉じる　×</button></div><input id="search" type="search" aria-label="絵柄検索" placeholder="番号、作品名、絵柄で検索"><select aria-label="絞り込み" id="filter"><option>すべて</option><option>お気に入り</option></select><div id="grid"></div></dialog>
+<dialog id="light"><button data-close>閉じる　×</button><img alt="作品の全体"></dialog>
+<script src="data.js"></script></html>
