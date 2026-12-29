@@ -23,28 +23,28 @@ for(const [id,[label,...values]] of Object.entries(fields)){
 for(const name of new Set(styles.map(s=>s.category)))$('filter').add(new Option(name))
 function art(s){
  const el=document.createElement(s.image?'img':'span');
- if(s.image){el.src=s.image;el.alt=s.approved.title}
+ if(s.image){el.src=s.image;el.alt=(s.approved||s.trial).title}
  else{el.className='abstract';el.textContent=s.id}
  return el
 }
 function tile(s,grid){
  const b=document.createElement('button');b.append(art(s));b.setAttribute('aria-label',s.id+' '+s.name);
  b.dataset.style=s.id;b.setAttribute('aria-current',s===current);
- if(grid)b.append(s.id+'　'+s.name+(favs.has(s.id)?' ★':''));
+ if(grid)b.append(s.id+'　'+s.name+(s.trial?'（調整中）':'')+(favs.has(s.id)?' ★':''));
  b.onclick=()=>{if(grid)$('library').close();choose(s)};return b
 }
 $('rail').replaceChildren(...styles.map(s=>tile(s,false)));
 function showGrid(){
  const q=$('search').value.normalize('NFKC').toLowerCase().trim(),f=$('filter').value;
  const items=styles.filter(s=>(f==='すべて'||(f==='お気に入り'?favs.has(s.id):s.category===f))&&
- [s.id,s.name,s.category,s.board,s.approved?.title,...(s.aliases||[])].join(' ').toLowerCase().includes(q));
+ [s.id,s.name,s.category,s.board,s.approved?.title||s.trial?.title,...(s.aliases||[])].join(' ').toLowerCase().includes(q));
  $('grid').replaceChildren(...items.map(s=>tile(s,true)));
  if(!items.length)$('grid').textContent=f==='お気に入り'&&!favs.size?'見本の☆で登録できます。':'該当する絵柄がありません。'
 }
 $('browse').onclick=()=>{$('search').value='';$('filter').selectedIndex=0;showGrid();$('library').showModal()};
 $('filter').onchange=$('search').oninput=showGrid;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-$('zoom').onclick=()=>{const im=$('light').querySelector('img');im.src=current.image;im.alt=current.approved.title;$('light').showModal()};
+$('zoom').onclick=()=>{const im=$('light').querySelector('img');im.src=current.image;im.alt=(current.approved||current.trial).title;$('light').showModal()};
 function star(){const on=favs.has(current.id);$('star').textContent=on?'★':'☆';$('star').setAttribute('aria-pressed',on)}
 $('star').onclick=()=>{const k=current.id;favs.has(k)?favs.delete(k):favs.add(k);star();try{localStorage.setItem('sf-stars',JSON.stringify([...favs]))}catch{$('status').textContent='この画面を開いている間だけ保存します'}};
 const topics=['人物','建築・街並み','自然風景','動物','静物','乗り物','空想世界','抽象表現'];
@@ -52,7 +52,7 @@ function choose(s){
  const v=$('topic').value;current=s;idea=0;
  options($('topic'),[...s.ideas,...topics]);if(topics.includes(v))$('topic').value=v;
  $('num').textContent=s.id;$('title').textContent=s.name;
- $('desc').textContent=(s.approved?'「'+s.approved.title+'」　':'配色見本　')+s.description;
+ $('desc').textContent=(s.trial?'調整中　「'+s.trial.title+'」　':s.approved?'「'+(s.approved||s.trial).title+'」　':'配色見本　')+s.description;
  $('colors').replaceChildren(...s.palette_guide.map(c=>{const e=document.createElement('i');e.style.background=c;e.title=c;return e}));
  $('zoom').replaceChildren(art(s));$('zoom').disabled=!s.image;star();
  for(const b of $('rail').children){const active=b.dataset.style===s.id;b.setAttribute('aria-current',active);if(active)$('rail').scrollLeft=b.offsetLeft-$('rail').firstChild.offsetLeft-$('rail').clientWidth/2+b.clientWidth/2}

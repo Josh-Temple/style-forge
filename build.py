@@ -13,7 +13,7 @@ for s in styles:
     assert len(s['ideas'])>=2
     if 'image' in s:
         p=Path(s['image'])
-        assert p.parent==Path('gallery/approved') and p.suffix=='.webp'
+        assert p.parent==Path('gallery/provisional' if s.get('trial') else 'gallery/approved') and p.suffix=='.webp'
         s['image']='data:image/webp;base64,'+base64.b64encode(p.read_bytes()).decode()
 data=json.dumps(dict(styles=styles,profiles=profiles),ensure_ascii=False).replace('<',r'\u003c')
 html=read('index.html').replace('<link rel="stylesheet" href="style.css">','<style>'+read('style.css')+'</style>')
