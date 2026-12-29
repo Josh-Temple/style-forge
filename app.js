@@ -44,7 +44,7 @@ function showGrid(){
 $('browse').onclick=()=>{$('search').value='';$('filter').selectedIndex=0;showGrid();$('library').showModal()};
 $('filter').onchange=$('search').oninput=showGrid;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-$('zoom').onclick=()=>{const im=$('light').querySelector('img');im.src=current.image;im.alt=(current.approved||current.trial).title;$('light').showModal()};
+$('zoom').onclick=()=>{const im=$('light').querySelector('img');const preview=$('zoom').querySelector('img');im.src=preview.src;im.alt=preview.alt;$('light').showModal()};
 function star(){const on=favs.has(current.id);$('star').textContent=on?'★':'☆';$('star').setAttribute('aria-pressed',on)}
 $('star').onclick=()=>{const k=current.id;favs.has(k)?favs.delete(k):favs.add(k);star();try{localStorage.setItem('sf-stars',JSON.stringify([...favs]))}catch{$('status').textContent='この画面を開いている間だけ保存します'}};
 const topics=['人物','建築・街並み','自然風景','動物','静物','乗り物','空想世界','抽象表現'];
@@ -62,6 +62,15 @@ $('shuffle').onclick=()=>{const pool=styles.filter(x=>x!==current);choose(pool[M
 function render(){
  const s=current, engine=$('target').value,custom=profiles[engine]?.[s.id],t=$('topic').value;
  const subject=[t,$('subject').value.trim()].filter(Boolean).join('／')||s.ideas[idea];
+ if(s.examples){
+  const sample=s.examples.find(x=>x.subject===t)||s;
+  const preview=$('zoom').querySelector('img');
+  if(preview.getAttribute('src')!==sample.image){
+   preview.src=sample.image;
+   preview.alt=sample.title||s.approved.title;
+   $('desc').textContent='「'+preview.alt+'」　'+s.description;
+  }
+ }
  const settings=Object.entries(fields).filter(([k])=>$(k).value).map(([k,[label]])=>label+'：'+$(k).value);
  const extra=$('extra').value.trim();
  $('mode').textContent=custom?'専用設定':engine==='共通'?'共通設定':'共通設定を使用';
