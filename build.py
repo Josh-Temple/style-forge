@@ -22,5 +22,5 @@ for s in styles:
         embed(example)
 data=json.dumps(dict(styles=styles,profiles=profiles),ensure_ascii=False).replace('<',r'\u003c')
 html=read('index.html').replace('<link rel="stylesheet" href="style.css">','<style>'+read('style.css')+'</style>')
-html=html.replace('<script src="data.js?v=toon29"></script>','<script>const DATA='+data+';</script>').replace('</html>','<script>'+read('app.js')+'</script></html>')
+html=html.replace('<script src="data.js?v=toon29v2"></script>','<script>const DATA='+data+';</script>').replace('</html>','<script>'+read('app.js')+'</script></html>')
 Path('Style-Forge.html').write_text(html,encoding='utf-8')
